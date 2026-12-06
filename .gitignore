@@ -1,0 +1,11 @@
+# Fichiers d'Aider
+.aider*
+# Produits de l'installation (propres à chaque machine)
+ollama/
+ollama.tmp/
+aider-venv/
+modeles/
+config/
+logs/
+run/
+rapport_analyse.json
