@@ -17,6 +17,7 @@ cd /opt/IA_locale_prototype
 nano parametre.ini          # (facultatif) ajuster les limites
 ./analyse_system.sh         # (facultatif) voir ce qui sera installé
 ./install.sh
+./lancer.sh ~/mon_projet    # ouvrir l'agent
 ```
 
 L'IA est installée **dans le dossier du dépôt**, quel qu'il soit : il suffit de le cloner
@@ -27,6 +28,7 @@ où on veut. Prérequis : Linux x86_64 ou arm64, `curl`, `tar`, `zstd`, `python3
 
 | Commande | Rôle |
 |---|---|
+| `./lancer.sh [projet] [fichiers]` | ouvre l'agent dans un projet ; propose l'installation si besoin ; double-clic = ouvre un terminal |
 | `ialocale [fichiers]` | terminal de l'IA (Aider) dans le dossier courant, disponible partout |
 | `bin/coder.sh [projet]` | assistant de code Aider dans un projet (défaut : dossier courant) |
 | `bin/discuter.sh` | discussion simple avec le modèle |
@@ -45,6 +47,7 @@ Le serveur démarre tout seul au premier appel et reste chargé `keep_alive` (30
 |---|---|
 | `parametre.ini` | limites d'utilisation, choix du modèle, versions, catalogue |
 | `analyse_system.sh` | mesure CPU, RAM, disque, GPU/VRAM, applique les limites, choisit le modèle, écrit `rapport_analyse.json` |
+| `lancer.sh` | ouvre l'agent (Aider) dans un dossier |
 | `install.sh` | lance l'analyse puis télécharge et configure Ollama, Aider et le modèle |
 | `bin/` | scripts d'utilisation (dont `surveillance.sh`, lancé automatiquement) |
 | `lib/` | fonctions communes |
