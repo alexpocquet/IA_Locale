@@ -12,8 +12,8 @@ part de disque, de CPU, de RAM et de VRAM qui doit toujours rester au système.
 ## Installation
 
 ```bash
-git clone https://github.com/alexpocquet/IA_Locale.git /opt/IA_locale_prototype
-cd /opt/IA_locale_prototype
+git clone https://github.com/alexpocquet/IA_Locale.git /opt/IA_Locale
+cd /opt/IA_Locale
 nano parametre.ini          # (facultatif) ajuster les limites
 ./analyse_system.sh         # (facultatif) voir ce qui sera installé
 ./install.sh
