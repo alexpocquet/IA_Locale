@@ -176,7 +176,25 @@ EOF
 ollama create "$NOM_LOCAL" -f "$D/config/Modelfile" >/dev/null 2>&1 || mourir "Création de $NOM_LOCAL échouée."
 ok "modèle local « $NOM_LOCAL » créé (num_thread=$(j budget_ia.num_thread), num_ctx=$CTX)"
 
-# ---------------------------------------------------------------- 6. Test
+# ---------------------------------------------------------------- 6. Commande terminal
+CMD=$(ini_lire installation commande_terminal "")
+if [ -n "$CMD" ]; then
+  titre "Commande « $CMD »"
+  DCMD=$(ini_lire installation dossier_commandes "~/.local/bin"); DCMD=${DCMD/#\~/$HOME}
+  LIEN="$DCMD/$CMD"
+  mkdir -p "$DCMD"
+  if [ -e "$LIEN" ] && [ "$(readlink -f "$LIEN")" != "$D/bin/ialocale" ]; then
+    avert "$LIEN existe déjà et n'appartient pas à cette installation : non modifié."
+  else
+    ln -sfn "$D/bin/ialocale" "$LIEN"
+    ok "$LIEN -> $D/bin/ialocale"
+    case ":$PATH:" in *":$DCMD:"*) ;; *)
+      avert "$DCMD n'est pas dans le PATH : ajoutez à ~/.bashrc : export PATH=\"$DCMD:\$PATH\"" ;;
+    esac
+  fi
+fi
+
+# ---------------------------------------------------------------- 7. Test
 titre "Test"
 rep=$(curl -s -m 300 "http://$OLLAMA_HOST/api/generate" \
   -d "{\"model\": \"$NOM_LOCAL\", \"prompt\": \"Réponds juste: OK\", \"stream\": false}" \
@@ -185,6 +203,7 @@ rep=$(curl -s -m 300 "http://$OLLAMA_HOST/api/generate" \
 ia_arreter
 
 titre "Installation terminée"
+[ -n "$CMD" ] && echo "  $CMD [fichiers]                  terminal de l'IA dans le dossier courant"
 cat <<EOF
   $D/bin/coder.sh [projet]   assistant de code (Aider) dans un projet
   $D/bin/discuter.sh         discussion simple

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# ialocale : terminal de l'IA locale (Aider) dans le dossier courant.
+# Installée comme commande par install.sh (lien dans ~/.local/bin).
+# Usage : ialocale [fichiers...] [options aider...]   ex. : ialocale main.py
+set -euo pipefail
+# Suit le lien symbolique pour retrouver le dossier d'installation.
+RACINE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+source "$RACINE/lib/commun.sh"; source "$RACINE/lib/serveur.sh"
+ia_demarrer
+exec aider --model "ollama_chat/$IA_NOM_LOCAL" \
+  --model-settings-file "$IA_DIR/config/aider.model.settings.yml" \
+  --model-metadata-file "$IA_DIR/config/aider.model.metadata.json" \
+  --chat-language "$IA_LANGUE" --dark-mode --map-tokens 2048 "$@"

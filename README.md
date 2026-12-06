@@ -27,10 +27,15 @@ où on veut. Prérequis : Linux x86_64 ou arm64, `curl`, `tar`, `zstd`, `python3
 
 | Commande | Rôle |
 |---|---|
+| `ialocale [fichiers]` | terminal de l'IA (Aider) dans le dossier courant, disponible partout |
 | `bin/coder.sh [projet]` | assistant de code Aider dans un projet (défaut : dossier courant) |
 | `bin/discuter.sh` | discussion simple avec le modèle |
 | `bin/etat.sh` | consommation de l'IA face aux limites |
 | `bin/arreter.sh` | arrête l'IA et libère la mémoire |
+
+La commande `ialocale` est un lien créé dans `~/.local/bin` (nom et dossier
+réglables dans `parametre.ini`, `commande_terminal` vide = pas de commande).
+Un fichier existant du même nom qui n'appartient pas à l'installation n'est jamais écrasé.
 
 Le serveur démarre tout seul au premier appel et reste chargé `keep_alive` (30 min par défaut).
 
@@ -87,5 +92,5 @@ limites est refusé, sauf avec `./install.sh --force`.
 ## Désinstaller
 
 ```bash
-bin/arreter.sh && rm -rf ollama aider-venv modeles config logs run rapport_analyse.json
+bin/arreter.sh && rm -f ~/.local/bin/ialocale && rm -rf ollama aider-venv modeles config logs run rapport_analyse.json
 ```
