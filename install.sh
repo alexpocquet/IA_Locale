@@ -64,8 +64,10 @@ verifier_disque() {
 # ---------------------------------------------------------------- 2. Ollama
 titre "Ollama"
 ARCH=$(uname -m); case "$ARCH" in x86_64) ARCH=amd64 ;; aarch64) ARCH=arm64 ;; esac
+# Numéro de version seul : sans serveur lancé, « ollama --version » n'affiche que des avertissements.
+version_ollama() { "$D/ollama/bin/ollama" --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | tail -1; }
 if [ -x "$D/ollama/bin/ollama" ]; then
-  ok "déjà installé ($("$D/ollama/bin/ollama" --version 2>/dev/null | tail -1))"
+  ok "déjà installé (version $(version_ollama))"
 else
   verifier_disque "$(j besoins_disque_mo.ollama)" "Téléchargement d'Ollama"
   if [ "$V_OLLAMA" = latest ]; then URL="https://ollama.com/download"
@@ -79,7 +81,7 @@ else
       || { rm -rf "$D/ollama.tmp"; mourir "Téléchargement d'Ollama échoué."; }
   done
   mv "$D/ollama.tmp" "$D/ollama"
-  ok "installé ($("$D/ollama/bin/ollama" --version 2>/dev/null | tail -1))"
+  ok "installé (version $(version_ollama))"
 fi
 
 # ---------------------------------------------------------------- 3. Aider
